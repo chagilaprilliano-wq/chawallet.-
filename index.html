@@ -1,0 +1,624 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChaWallet - Catat Uangmu. Beres di Satu APK.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        bgdark: '#0A0A0A',
+                        carddark: '#141414',
+                        cardelevated: '#1A1A1A',
+                        borderdark: '#262626',
+                        limecha: '#B2F026',
+                        limehover: '#A2DF18',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar belakang grid halus khas poster ChaWallet */
+        .bg-grid-cha {
+            background-size: 36px 36px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        /* Animasi melayang halus pada mockup HP */
+        @keyframes floatPhone {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float-phone {
+            animation: floatPhone 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-bgdark text-white font-sans antialiased selection:bg-limecha selection:text-bgdark overflow-x-hidden">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 bg-grid-cha pointer-events-none z-0"></div>
+    <div class="fixed -top-40 -right-40 w-[500px] h-[500px] bg-limecha/10 rounded-full blur-[140px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-0 -left-40 w-[400px] h-[400px] bg-limecha/5 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- ==========================================
+         NAVBAR FIXED
+    =========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-bgdark/85 border-b border-borderdark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Custom SVG Logo ChaWallet -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-[#141414] border border-borderdark flex items-center justify-center shadow-lg group-hover:border-limecha/50 transition-colors">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Kartu Hijau Lime di Atas -->
+                        <path d="M24 19L42 12C45.3137 10.7143 49 13.1569 49 16.7V20H24V19Z" fill="#B2F026"/>
+                        <!-- Bodi Dompet Huruf C Putih -->
+                        <path d="M12 33C12 24.7157 18.7157 18 27 18H46C49.3137 18 52 20.6863 52 24V27H29C25.6863 27 23 29.6863 23 33C23 36.3137 25.6863 39 29 39H52V42C52 45.3137 49.3137 48 46 48H27C18.7157 48 12 41.2843 12 33Z" fill="#FFFFFF"/>
+                        <!-- Klip / Tombol Hijau Lime di Kanan -->
+                        <rect x="40" y="29.5" width="14" height="7" rx="3.5" fill="#B2F026"/>
+                    </svg>
+                </div>
+                <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Cha<span class="text-limecha">Wallet</span></span>
+            </a>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#A3A3A3]">
+                <a href="#keunggulan" class="hover:text-white transition-colors">Keunggulan</a>
+                <a href="#fitur" class="hover:text-white transition-colors">Fitur</a>
+                <a href="#highlight" class="hover:text-white transition-colors">Highlight</a>
+                <a href="#panduan" class="hover:text-white transition-colors">Panduan</a>
+            </nav>
+
+            <!-- Tombol CTA Navbar -->
+            <!-- GANTI href="#download-link" DENGAN LINK GOOGLE DRIVE / GITHUB RELEASES APK ANDA -->
+            <a href="#download-link" onclick="handleDownload(event)" class="inline-flex items-center gap-2 bg-limecha hover:bg-limehover text-bgdark font-bold px-4 sm:px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-limecha/15 active:scale-95">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span>Download APK</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-24 sm:pt-32">
+
+        <!-- ==========================================
+             HERO SECTION
+        =========================================== -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Kolom Kiri: Copywriting & Tombol -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <!-- Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-carddark border border-borderdark text-xs font-bold tracking-wide text-limecha mb-6">
+                        <span class="w-2 h-2 rounded-full bg-limecha animate-pulse"></span>
+                        100% GRATIS • OFFLINE • TANPA IKLAN
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                        Catat Uangmu.<br>
+                        <span class="text-limecha">Beres di Satu APK.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-[#A3A3A3] max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Atur berbagai sumber dana, saldo, kendaraan, dan laporan keuangan lengkap langsung dari perangkatmu. Data aman, tersimpan lokal tanpa iklan.
+                    </p>
+
+                    <!-- Area Tombol CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+                        <!-- ============================================================
+                             TEMPAT GANTI LINK DOWNLOAD APK CHAWALLET:
+                             Ganti href="#download-link" di bawah dengan link langsung APK Anda
+                             (contoh: Google Drive / GitHub Releases / MediaFire)
+                        ============================================================= -->
+                        <a id="download-link" href="#download-link" onclick="handleDownload(event)" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-limecha hover:bg-limehover text-bgdark font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-limecha/20 hover:-translate-y-0.5 transition-all text-base">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                            </svg>
+                            <span>Download ChaWallet APK</span>
+                        </a>
+
+                        <a href="#fitur" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-carddark hover:bg-cardelevated text-white border border-borderdark font-semibold px-7 py-4 rounded-2xl transition-all text-base">
+                            <span>Lihat Fitur</span>
+                            <svg class="w-4 h-4 text-limecha" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-[#A3A3A3]">
+                        <span>✓ Android 8.0+</span>
+                        <span>✓ Tanpa Login Akun</span>
+                        <span>✓ Data di Perangkatmu</span>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Mockup HP Tampilan Asli ChaWallet -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="relative animate-float-phone">
+                        <!-- Glow Hijau Lime di Belakang HP -->
+                        <div class="absolute -inset-6 bg-limecha/15 rounded-[3.5rem] blur-3xl"></div>
+
+                        <!-- Bingkai Smartphone -->
+                        <div class="relative w-[300px] sm:w-[320px] bg-[#0F0F0F] rounded-[2.8rem] p-3 border-[6px] border-[#262626] shadow-2xl">
+                            <!-- Speaker / Notch -->
+                            <div class="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-5 bg-[#262626] rounded-b-2xl z-20 flex items-center justify-center">
+                                <div class="w-10 h-1 bg-[#404040] rounded-full"></div>
+                            </div>
+
+                            <!-- Layar Aplikasi ChaWallet -->
+                            <div class="bg-[#0A0A0A] rounded-[2.2rem] overflow-hidden pt-9 pb-3 px-4 flex flex-col border border-white/5">
+                                
+                                <!-- Header App -->
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-full bg-cardelevated border-2 border-limecha flex items-center justify-center text-white font-bold text-xs">
+                                            CH
+                                        </div>
+                                        <div>
+                                            <p class="text-[10px] text-[#A3A3A3]">Selamat pagi, Chagil</p>
+                                            <p class="text-sm font-bold text-white leading-tight">Dompet</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-limecha text-bgdark text-[11px] font-extrabold px-3 py-1.5 rounded-full">
+                                        + Tambah
+                                    </div>
+                                </div>
+
+                                <!-- Total Saldo -->
+                                <div class="mb-4">
+                                    <p class="text-[10px] text-[#A3A3A3]">7 dompet • total saldo</p>
+                                    <p class="text-2xl font-extrabold text-white tracking-tight">Rp 16.000.002</p>
+                                </div>
+
+                                <!-- Tumpukan Kartu Dompet Berwarna-warni -->
+                                <div class="relative flex flex-col -space-y-3 mb-5">
+                                    <!-- Tunai -->
+                                    <div class="relative z-10 bg-gradient-to-r from-[#7c2d12] to-[#c2410c] rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-md border border-white/10">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-black/30 flex items-center justify-center text-[9px] font-bold">Rp</span>
+                                            <span class="text-xs font-bold text-white">Tunai</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-white">Rp 16.000.000</span>
+                                    </div>
+
+                                    <!-- SeaBank -->
+                                    <div class="relative z-20 bg-gradient-to-r from-[#ea580c] to-[#f97316] rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-md border border-white/10">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-white text-[#ea580c] flex items-center justify-center text-[7px] font-extrabold">SEA</span>
+                                            <span class="text-xs font-bold text-white">SeaBank</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-white">Rp 0</span>
+                                    </div>
+
+                                    <!-- blu by BCA -->
+                                    <div class="relative z-30 bg-gradient-to-r from-[#0e7490] to-[#06b6d4] rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-md border border-white/10">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-cyan-200 text-cyan-900 flex items-center justify-center text-[7px] font-extrabold">blu</span>
+                                            <span class="text-xs font-bold text-white">blu by BCA</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-white">Rp 0</span>
+                                    </div>
+
+                                    <!-- DANA -->
+                                    <div class="relative z-40 bg-gradient-to-r from-[#0284c7] to-[#2563eb] rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-md border border-white/10">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[6px] font-extrabold">DANA</span>
+                                            <span class="text-xs font-bold text-white">DANA</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-white">Rp 0</span>
+                                    </div>
+
+                                    <!-- BNI -->
+                                    <div class="relative z-50 bg-gradient-to-r from-[#c2410c] to-[#ea580c] rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-md border border-white/10">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-5 h-5 rounded-full bg-white text-[#c2410c] flex items-center justify-center text-[7px] font-extrabold">BNI</span>
+                                            <span class="text-xs font-bold text-white">BNI</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold text-white">Rp 1</span>
+                                    </div>
+
+                                    <!-- Mandiri -->
+                                    <div class="relative z-[60] bg-gradient-to-br from-[#27272a] via-[#18181b] to-[#09090b] rounded-xl p-3.5 shadow-xl border border-white/15">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-xs font-extrabold tracking-wide text-white">mandırı</span>
+                                            <span class="text-[11px] font-bold text-white bg-black/40 px-2 py-0.5 rounded-full">Rp 1</span>
+                                        </div>
+                                        <div class="flex items-end justify-between">
+                                            <span class="text-[9px] text-[#A3A3A3]">debit platinum</span>
+                                            <span class="text-xs font-black italic text-white/90">VISA</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Bottom Navigation Bar -->
+                                <div class="mt-2 pt-2.5 pb-1 border-t border-borderdark flex items-center justify-between px-2">
+                                    <div class="flex flex-col items-center text-[#737373]">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+                                    </div>
+                                    <div class="bg-white text-bgdark px-3 py-1 rounded-full text-[9px] font-bold flex items-center gap-1">
+                                        <span>Dompet</span>
+                                    </div>
+                                    <!-- Tombol Tengah Hijau Lime -->
+                                    <div class="w-9 h-9 -mt-3 rounded-full bg-limecha text-bgdark flex items-center justify-center font-extrabold text-xl shadow-lg shadow-limecha/30">
+                                        +
+                                    </div>
+                                    <div class="flex flex-col items-center text-[#737373]">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                                    </div>
+                                    <div class="flex flex-col items-center text-[#737373]">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             KEUNGGULAN UTAMA (4 CARDS STRIP)
+        =========================================== -->
+        <section id="keunggulan" class="border-y border-borderdark bg-[#0F0F0F]">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="flex items-center gap-4 bg-carddark border border-borderdark rounded-2xl p-4">
+                        <div class="w-11 h-11 rounded-xl bg-limecha/10 text-limecha flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">100% Gratis & Tanpa Iklan</h3>
+                            <p class="text-xs text-[#A3A3A3]">Bebas gangguan selamanya</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-carddark border border-borderdark rounded-2xl p-4">
+                        <div class="w-11 h-11 rounded-xl bg-limecha/10 text-limecha flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Bisa Dipakai Offline</h3>
+                            <p class="text-xs text-[#A3A3A3]">Data aman di perangkatmu</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-carddark border border-borderdark rounded-2xl p-4">
+                        <div class="w-11 h-11 rounded-xl bg-limecha/10 text-limecha flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Tanpa Pembelian di APK</h3>
+                            <p class="text-xs text-[#A3A3A3]">Semua fitur langsung terbuka</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-carddark border border-borderdark rounded-2xl p-4">
+                        <div class="w-11 h-11 rounded-xl bg-limecha/10 text-limecha flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Ringan & Cepat</h3>
+                            <p class="text-xs text-[#A3A3A3]">Hemat memori & baterai HP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             FITUR LENGKAP (GRID 8 KARTU)
+        =========================================== -->
+        <section id="fitur" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-limecha text-xs font-extrabold tracking-widest uppercase">Fitur Lengkap ChaWallet</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Semua Kebutuhan Keuangan & Asetmu</h2>
+                <p class="text-[#A3A3A3]">Satu aplikasi untuk mencatat transaksi harian, investasi, cicilan, hingga perawatan kendaraan.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- 1. Multi Dompet -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Multi Dompet & Kartu</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Kelola Tunai, SeaBank, blu by BCA, DANA, BNI, Mandiri, dan lainnya dalam satu layar rapi.</p>
+                </div>
+
+                <!-- 2. Voice Transaction & Foto Struk -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Voice Transaction & Struk</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Cukup bicara: "Transfer ke Budi satu juta" atau "Catat pengeluaran bensin" + lampirkan foto struk.</p>
+                </div>
+
+                <!-- 3. Kendaraan & Oli -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Menu Kendaraan & Oli</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Pantau odometer, sisa km oli mesin & oli gardan, serta riwayat servis motor kesayanganmu.</p>
+                </div>
+
+                <!-- 4. Laporan PDF -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Laporan Keuangan PDF</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Rekap pemasukan, pengeluaran, aset, hutang/piutang, dan rincian kategori siap cetak PDF.</p>
+                </div>
+
+                <!-- 5. Goal & Nabung -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Goal & Nabung</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Buat target tabungan impian dan pantau progres pencapaiannya setiap bulan.</p>
+                </div>
+
+                <!-- 6. Kripto, Saham, Obligasi & Emas -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Kripto, Saham & Emas</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Catat portofolio aset investasi mulai dari kripto, saham, obligasi, hingga emas.</p>
+                </div>
+
+                <!-- 7. Rutin & Cicilan serta Hutang -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-[#EF4444] flex items-center justify-center group-hover:bg-[#EF4444] group-hover:text-white transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-[#EF4444]"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Rutin, Cicilan & Hutang</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Jangan lewatkan tagihan rutin, jadwal cicilan, serta catatan hutang dan piutang aktif.</p>
+                </div>
+
+                <!-- 8. Statistik & Import PDF -->
+                <div class="bg-carddark border border-borderdark hover:border-limecha/50 rounded-2xl p-6 transition-all group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-cardelevated border border-borderdark text-limecha flex items-center justify-center group-hover:bg-limecha group-hover:text-bgdark transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-limecha"></span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2">Statistik & Import Koran PDF</h3>
+                    <p class="text-xs text-[#A3A3A3] leading-relaxed">Analisis arus kas lewat grafik interaktif serta fitur import koran PDF dan catatan (note).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             INTERACTIVE HIGHLIGHT (2 KOLOM)
+        =========================================== -->
+        <section id="highlight" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Highlight 1: Voice Transaction -->
+                <div class="bg-carddark border border-borderdark rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="mb-6">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/20 px-3 py-1 rounded-full mb-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444]"></span>
+                            Fitur Terbaru
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+                            Voice <span class="text-limecha">Transaction</span>
+                        </h3>
+                        <p class="text-sm text-[#A3A3A3] leading-relaxed">
+                            Sekarang mencatat transaksi cukup bicara! Tekan tombol mikrofon merah di beranda, ucapkan transaksimu, dan biarkan ChaWallet mencatat otomatis.
+                        </p>
+                    </div>
+
+                    <!-- Sticky Note Gelap / Kuning Lembut -->
+                    <div class="bg-[#fef08a] text-neutral-900 rounded-2xl p-5 shadow-xl transform -rotate-1 hover:rotate-0 transition-transform border-t-4 border-[#eab308]">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-neutral-700 mb-3">Contoh Perintah Suara:</p>
+                        <ul class="space-y-2.5 text-sm sm:text-base font-bold italic">
+                            <li class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-neutral-900 text-[#fef08a] flex items-center justify-center text-[10px]">🎤</span>
+                                "Transfer ke Budi satu juta"
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-neutral-900 text-[#fef08a] flex items-center justify-center text-[10px]">🎤</span>
+                                "Catat pengeluaran bensin"
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full bg-neutral-900 text-[#fef08a] flex items-center justify-center text-[10px]">🎤</span>
+                                "Cek saldo"
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Highlight 2: Tracker Kendaraan & Motor -->
+                <div class="bg-carddark border border-borderdark rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+                    <div class="mb-6">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-limecha bg-limecha/10 border border-limecha/20 px-3 py-1 rounded-full mb-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-limecha"></span>
+                            Perawatan Motor
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+                            Tracker <span class="text-limecha">Kendaraan & Oli</span>
+                        </h3>
+                        <p class="text-sm text-[#A3A3A3] leading-relaxed">
+                            Tidak cuma catat uang! Pantau odometer motormu, sisa kilometer ganti oli mesin & oli gardan, hingga jadwal servis rutin.
+                        </p>
+                    </div>
+
+                    <!-- Mini-Card Status Oli -->
+                    <div class="space-y-4">
+                        <!-- Oli Mesin -->
+                        <div class="bg-cardelevated border border-borderdark rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-limecha text-sm">🛢️</span>
+                                    <span class="text-sm font-bold text-white">Oli Mesin</span>
+                                </div>
+                                <span class="text-[11px] font-bold bg-limecha/15 text-limecha px-2.5 py-0.5 rounded-full">Aman</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-[#A3A3A3] mb-2">
+                                <span>Target ganti: 2.000 km</span>
+                                <span class="font-bold text-limecha">Sisa 2.000 km</span>
+                            </div>
+                            <div class="w-full h-2 bg-bgdark rounded-full overflow-hidden">
+                                <div class="h-full bg-limecha rounded-full w-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Oli Gardan -->
+                        <div class="bg-cardelevated border border-borderdark rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-limecha text-sm">⚙️</span>
+                                    <span class="text-sm font-bold text-white">Oli Gardan</span>
+                                </div>
+                                <span class="text-[11px] font-bold bg-limecha/15 text-limecha px-2.5 py-0.5 rounded-full">Aman</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-[#A3A3A3] mb-2">
+                                <span>Target ganti: 6.000 km</span>
+                                <span class="font-bold text-limecha">Sisa 6.000 km</span>
+                            </div>
+                            <div class="w-full h-2 bg-bgdark rounded-full overflow-hidden">
+                                <div class="h-full bg-limecha rounded-full w-3/4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             PANDUAN INSTALASI APK (3 LANGKAH)
+        =========================================== -->
+        <section id="panduan" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-limecha text-xs font-extrabold tracking-widest uppercase">Langkah Mudah</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Cara Instalasi ChaWallet APK</h2>
+                <p class="text-[#A3A3A3]">Hanya butuh 3 langkah cepat untuk mulai menggunakan ChaWallet di HP Android kamu.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-carddark border border-borderdark rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-full bg-limecha text-bgdark font-extrabold flex items-center justify-center text-lg mb-4">1</div>
+                    <h3 class="text-base font-bold text-white mb-2">Klik Download APK</h3>
+                    <p class="text-sm text-[#A3A3A3] leading-relaxed">Tekan tombol <strong class="text-limecha">Download ChaWallet APK</strong> dan tunggu hingga file selesai diunduh ke perangkatmu.</p>
+                </div>
+
+                <div class="bg-carddark border border-borderdark rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-full bg-limecha text-bgdark font-extrabold flex items-center justify-center text-lg mb-4">2</div>
+                    <h3 class="text-base font-bold text-white mb-2">Izinkan Sumber Tidak Dikenal</h3>
+                    <p class="text-sm text-[#A3A3A3] leading-relaxed">Saat membuka file APK, aktifkan opsi <strong class="text-white">"Instal dari sumber tidak dikenal"</strong> di pengaturan browser atau file manager.</p>
+                </div>
+
+                <div class="bg-carddark border border-borderdark rounded-2xl p-6">
+                    <div class="w-10 h-10 rounded-full bg-limecha text-bgdark font-extrabold flex items-center justify-center text-lg mb-4">3</div>
+                    <h3 class="text-base font-bold text-white mb-2">Buka & Mulai Mencatat</h3>
+                    <p class="text-sm text-[#A3A3A3] leading-relaxed">Setelah instalasi selesai, buka aplikasi <strong class="text-white">ChaWallet</strong> dan langsung kelola dompet serta keuanganmu.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-borderdark bg-[#0F0F0F] relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 19L42 12C45.3137 10.7143 49 13.1569 49 16.7V20H24V19Z" fill="#B2F026"/>
+                    <path d="M12 33C12 24.7157 18.7157 18 27 18H46C49.3137 18 52 20.6863 52 24V27H29C25.6863 27 23 29.6863 23 33C23 36.3137 25.6863 39 29 39H52V42C52 45.3137 49.3137 48 46 48H27C18.7157 48 12 41.2843 12 33Z" fill="#FFFFFF"/>
+                    <rect x="40" y="29.5" width="14" height="7" rx="3.5" fill="#B2F026"/>
+                </svg>
+                <span class="font-extrabold text-white">Cha<span class="text-limecha">Wallet</span></span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#A3A3A3] text-center sm:text-right">
+                &copy; 2026 ChaWallet. 100% Gratis • Tanpa Iklan • Data di Perangkatmu.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal Custom Pengganti alert() -->
+    <div id="download-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-carddark border border-borderdark rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-limecha/15 text-limecha flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Pasang Link Download APK</h3>
+            <p class="text-sm text-[#A3A3A3] mb-6 leading-relaxed">
+                Cari komentar <code class="text-limecha bg-bgdark px-1.5 py-0.5 rounded">TEMPAT GANTI LINK DOWNLOAD</code> di dalam kode HTML, lalu ganti <code class="text-white">#download-link</code> dengan tautan Google Drive atau GitHub Releases APK ChaWallet kamu.
+            </p>
+            <button onclick="closeModal()" class="w-full bg-limecha hover:bg-limehover text-bgdark font-extrabold py-2.5 rounded-xl transition-colors">
+                Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        function handleDownload(event) {
+            const href = event.currentTarget.getAttribute('href');
+            if (href === '#download-link') {
+                event.preventDefault();
+                const modal = document.getElementById('download-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('download-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
+```
